@@ -46,10 +46,14 @@ class Recommender:
         out["score"] = np.round(scores, 4)
         return out.reset_index(drop=True)
 
-    def daily_mixes(self, liked_idx, n=10, metric="cosine", k=None, min_size=3, max_mixes=4):
+    def daily_mixes(self, liked_idx, n=10, metric="cosine", k=None, min_size=3, max_mixes=4, center="catalog"):
         """Bagi lagu favorit berdasarkan tanda 2 komponen utama pertama, lalu buat satu palylist per kelompok"""
         liked_idx = np.asarray(liked_idx, dtype=int)
         coords = self.Z_[liked_idx, :2] #PC1 dan PC2 tiap lagu favorit
+        # center='catalog': tanda dihitung terhadap rata-rata SEMUA lagu (titik 0)
+        # center='user'   : tanda dihitung terhadap rata-rata lagu favorit user sendiri
+        if center == "user":
+            coords = coords - coords.mean(axis=0)
         groups = defaultdict(list)
         for pos, (a,b) in enumerate(coords):
             groups[(a >= 0, b>= 0)].append(liked_idx[pos])
