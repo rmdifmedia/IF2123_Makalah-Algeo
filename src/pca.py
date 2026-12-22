@@ -24,7 +24,7 @@ class PCA:
         m, n= X.shape
 
         # Mean Centering
-        self._mean = X.mean(axis=0)
+        self.mean_ = X.mean(axis=0)
         Xc = X - self.mean_
 
         # Matriks Kovarians
@@ -44,7 +44,7 @@ class PCA:
         eigvec = eigvec * signs
 
         self.covariance_ = C
-        self.eigenvalues_ = eigenval
+        self.eigenvalues_ = eigval
         self.components_ = eigvec
         return self
 
